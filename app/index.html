@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLedger — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Home<span>Ledger</span></a>
+    <span class="tagline">The Alvarez household budget — plain, honest numbers.</span>
+    <label class="month-pick">Month <select id="month-select" aria-label="Month"></select></label>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html" data-page="dashboard">Dashboard</a>
+    <a href="transactions.html" data-page="transactions">Transactions</a>
+    <a href="budgets.html" data-page="budgets">Budgets</a>
+    <a href="goals.html" data-page="goals">Savings goals</a>
+    <a href="reports.html" data-page="reports">Reports</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Your money, <span id="dash-month">this month</span></h1>
+    <p class="lede" id="dash-summary"></p>
+  </div>
+
+  <div class="grid stats">
+    <section class="card stat">
+      <div class="label">Income</div>
+      <div class="value" id="stat-income">—</div>
+      <p class="note">Two salaries plus interest</p>
+    </section>
+    <section class="card stat">
+      <div class="label">Spent</div>
+      <div class="value" id="stat-spent">—</div>
+      <p class="note">Everything except savings</p>
+    </section>
+    <section class="card stat good">
+      <div class="label">Set aside for savings</div>
+      <div class="value" id="stat-saved">—</div>
+      <p class="note">Moved to goals on payday</p>
+    </section>
+    <section class="card stat good">
+      <div class="label">Still unassigned</div>
+      <div class="value" id="stat-left">—</div>
+      <p class="note">Income minus spent and saved</p>
+    </section>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:18px">
+    <section class="card">
+      <h2>Where the money went</h2>
+      <p class="sub">Each slice is a category's share of this month's spending.</p>
+      <canvas id="donut" class="chart" role="img" aria-label="Donut chart of spending by category"></canvas>
+    </section>
+    <section class="card">
+      <h2>Against the budget</h2>
+      <p class="sub">Bars turn red when a category goes over its month's budget.</p>
+      <div id="cat-bars"></div>
+    </section>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:18px">
+    <section class="card">
+      <h2>Recent transactions</h2>
+      <p class="sub" id="recent-count"></p>
+      <table>
+        <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Amount</th></tr></thead>
+        <tbody id="recent-tx"></tbody>
+      </table>
+      <p><a href="transactions.html">See all transactions →</a></p>
+    </section>
+    <section class="card">
+      <h2>Bills coming up</h2>
+      <p class="sub">Tick a bill when it is paid. Rent is already paid for December.</p>
+      <ul class="bills" id="bills"></ul>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <hr>
+  <p>HomeLedger keeps the Alvarez household's budget. All data stays in your browser — nothing is sent anywhere.
+  <button id="reset-demo" class="ghost" type="button">Reset demo data</button></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+<script>App.init('dashboard');</script>
+</body>
+</html>

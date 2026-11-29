@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLedger — Transactions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Home<span>Ledger</span></a>
+    <span class="tagline">The Alvarez household budget — plain, honest numbers.</span>
+    <label class="month-pick">Month <select id="month-select" aria-label="Month"></select></label>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html" data-page="dashboard">Dashboard</a>
+    <a href="transactions.html" data-page="transactions">Transactions</a>
+    <a href="budgets.html" data-page="budgets">Budgets</a>
+    <a href="goals.html" data-page="goals">Savings goals</a>
+    <a href="reports.html" data-page="reports">Reports</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Transactions</h1>
+    <p class="lede">Every dollar in and out, newest first. Add one below and it lands in the list — and in the dashboard totals — right away.</p>
+  </div>
+
+  <section class="card" style="margin-bottom:18px">
+    <h2>Add a transaction</h2>
+    <form id="add-tx" class="inline">
+      <label class="field">Date
+        <input type="date" id="tx-date" value="2026-11-29" required>
+      </label>
+      <label class="field">Merchant
+        <input type="text" id="tx-merchant" placeholder="e.g. Whole Foods Market" required>
+      </label>
+      <label class="field">Category
+        <select id="tx-cat">
+          <option value="groceries">Groceries</option>
+          <option value="dining">Dining Out</option>
+          <option value="transport">Transport</option>
+          <option value="utilities">Utilities</option>
+          <option value="health">Health</option>
+          <option value="kids">Kids &amp; School</option>
+          <option value="fun">Fun &amp; Leisure</option>
+          <option value="clothing">Clothing</option>
+          <option value="housing">Housing</option>
+        </select>
+      </label>
+      <label class="field">Amount ($)
+        <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+      </label>
+      <button type="submit">Add transaction</button>
+    </form>
+    <p class="form-note" id="tx-note"></p>
+  </section>
+
+  <section class="card">
+    <h2>All transactions</h2>
+    <div class="toolbar">
+      <label class="field">Category
+        <select id="filter-cat"></select>
+      </label>
+      <label class="field">Search
+        <input type="search" id="filter-q" placeholder="Search a merchant…" aria-label="Search merchants">
+      </label>
+    </div>
+    <p class="count-line" id="tx-count"></p>
+    <table>
+      <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody id="tx-list"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="foot">
+  <hr>
+  <p>HomeLedger keeps the Alvarez household's budget. All data stays in your browser — nothing is sent anywhere.
+  <button id="reset-demo" class="ghost" type="button">Reset demo data</button></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+<script>App.init('transactions');</script>
+</body>
+</html>
